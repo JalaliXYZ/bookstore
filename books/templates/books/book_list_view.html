@@ -2,7 +2,9 @@
 {% block page_title %}list book{% endblock page_title %}
 {% block content %}
     {% for book in books %}
-        <a href="{{ book.get_absolute_url }}"><h1>{{ book.title }}</h1></a>
+        <a href="{{ book.get_absolute_url }}"><h1>{{ book.title|capfirst }}</h1></a>
+        <h3>{{ book.author|capfirst }}</h3>
+        <h3>{{ book.content|truncatewords:14 }}</h3>
     {% endfor %}
     <a href="{% url 'BookListView' %}"><h1>{{ book.title }}</h1></a>
     <a href="{% url 'BookCreateView' %}">Add a new book!</a>

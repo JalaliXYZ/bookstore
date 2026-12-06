@@ -1,9 +1,10 @@
 {% extends '_base.html' %}
 {% block page_title %}book detail{% endblock page_title %}
 {% block content %}
-    <h1>{{ book.title }}</h1>
-    <P>{{ book.author }}</P>
-    <P>{{ book.content }}</P>
+
+    <h1>{{ book.title|capfirst  }}</h1>
+    <P>{{ book.author|capfirst  }}</P>
+    <P>{{ book.content|linebreaks }}</P>
     <h4>{{ book.price }}</h4>
 
     <a href="{% url 'BookUpdateView' book.id%}"><button type="button">Edit this book</button></a>
